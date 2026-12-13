@@ -7,9 +7,10 @@ const pool = new Pool({
   max: 5,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 5000,
-  ssl: process.env.DATABASE_URL && process.env.DATABASE_URL.includes('sslmode=require')
-    ? { rejectUnauthorized: false }
-    : undefined,
+  // RDS Postgres typically enforces SSL; AWS-issued certs aren't in Node's
+  // default CA bundle, so rejectUnauthorized:false is the standard pragmatic
+  // approach here (still encrypted in transit, just not CA-verified).
+  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : undefined,
 });
 
 pool.on('error', (err) => {
