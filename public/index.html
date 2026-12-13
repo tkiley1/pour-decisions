@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🍻 Pour Decisions</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>🍻 Pour Decisions</h1>
+      <div id="header-right" class="hidden">
+        <span id="header-user"></span>
+        <span id="header-points"></span>
+        <button id="btn-logout" class="ghost">Log out</button>
+      </div>
+    </header>
+
+    <!-- Auth views -->
+    <section id="view-auth">
+      <div class="card narrow">
+        <div class="tabs">
+          <button class="tab active" data-authtab="login">Log In</button>
+          <button class="tab" data-authtab="signup">Sign Up</button>
+        </div>
+
+        <form id="form-login" class="auth-form">
+          <label>Username <input type="text" id="login-username" required /></label>
+          <label>Password <input type="password" id="login-password" required /></label>
+          <button type="submit">Log In</button>
+          <p class="error" id="login-error"></p>
+        </form>
+
+        <form id="form-signup" class="auth-form hidden">
+          <label>Username <input type="text" id="signup-username" required minlength="3" /></label>
+          <label>Password <input type="password" id="signup-password" required minlength="6" /></label>
+          <label class="check">
+            <input type="checkbox" id="signup-age" required />
+            I confirm I am 21+ and will drink responsibly
+          </label>
+          <button type="submit">Create Account</button>
+          <p class="error" id="signup-error"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Main app views -->
+    <section id="view-main" class="hidden">
+      <nav class="tabs">
+        <button class="tab active" data-tab="log">Log a Drink</button>
+        <button class="tab" data-tab="history">My History</button>
+        <button class="tab" data-tab="leaderboard">Leaderboard</button>
+        <button class="tab" data-tab="wagers">Wagers</button>
+      </nav>
+
+      <div id="tab-log" class="tabpane">
+        <div class="card">
+          <h2>What are you having?</h2>
+          <div id="preset-grid" class="preset-grid"></div>
+          <div id="custom-fields" class="hidden">
+            <label>Volume (oz) <input type="number" id="custom-volume" min="0.1" step="0.1" /></label>
+            <label>ABV (%) <input type="number" id="custom-abv" min="0.1" max="100" step="0.1" /></label>
+          </div>
+          <div id="preview" class="preview hidden"></div>
+          <button id="btn-log-drink" disabled>Log it</button>
+          <p class="error" id="log-error"></p>
+          <p class="note">Converted to standard drinks (0.6oz pure alcohol = 1 standard drink).</p>
+        </div>
+      </div>
+
+      <div id="tab-history" class="tabpane hidden">
+        <div class="card">
+          <h2>Your recent drinks</h2>
+          <div id="history-list"></div>
+        </div>
+      </div>
+
+      <div id="tab-leaderboard" class="tabpane hidden">
+        <div class="card">
+          <h2>Today's Leaderboard</h2>
+          <p class="note" id="leaderboard-reset"></p>
+          <div id="leaderboard-list"></div>
+        </div>
+      </div>
+
+      <div id="tab-wagers" class="tabpane hidden">
+        <div class="card">
+          <h2>Propose a Wager</h2>
+          <form id="form-wager">
+            <label>Stake (points) <input type="number" id="wager-stake" min="1" step="1" required /></label>
+            <label>What's the bet? <textarea id="wager-condition" maxlength="300" required placeholder="e.g. I can finish this beer before you finish yours"></textarea></label>
+            <label>Challenge who? <div id="wager-targets" class="checkbox-list"></div></label>
+            <button type="submit">Propose Wager</button>
+            <p class="error" id="wager-error"></p>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Active & Past Wagers</h2>
+          <div id="wagers-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
