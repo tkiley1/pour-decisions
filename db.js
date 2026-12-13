@@ -2,8 +2,24 @@
 
 const { Pool } = require('pg');
 
+// pg-connection-string treats an sslmode=xxx query param on the URL itself as
+// authoritative and overrides any explicit `ssl` option passed to Pool below
+// (it coerces require/prefer/verify-ca to verify-full, which then fails with
+// SELF_SIGNED_CERT_IN_CHAIN against RDS's AWS-issued cert). Strip it so our
+// explicit ssl option actually takes effect.
+function stripSslModeParam(connStr) {
+  if (!connStr) return connStr;
+  try {
+    const url = new URL(connStr);
+    url.searchParams.delete('sslmode');
+    return url.toString();
+  } catch {
+    return connStr;
+  }
+}
+
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: stripSslModeParam(process.env.DATABASE_URL),
   max: 5,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 5000,
